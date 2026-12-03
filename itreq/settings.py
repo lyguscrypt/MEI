@@ -13,6 +13,10 @@ https://docs.djangoproject.com/en/5.0/ref/settings/
 from pathlib import Path
 import os
 import dj_database_url
+from dotenv import load_dotenv
+
+load_dotenv()
+SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -21,11 +25,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-bdt6%r4&of=07&x*+ibn4t8-l8ur0&v$46so@mw_ccnf!0s+mo'
+# # SECURITY WARNING: keep the secret key used in production secret!
+# SECRET_KEY = ''
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = ['*']
 # CSRF_TRUSTED_ORIGINS = ['*']
@@ -79,17 +83,17 @@ WSGI_APPLICATION = 'itreq.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.0/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'meidb',
-        'USER': 'aaronmart',
-        'PASSWORD': 'pass123',
-        'HOST': 'localhost',
-        'PORT': '5432',
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.postgresql',
+#         'NAME': 'meidb',
+#         'USER': 'aaronmart',
+#         'PASSWORD': 'pass123',
+#         'HOST': 'localhost',
+#         'PORT': '5432',
 
-     }
- }
+#      }
+#  }
 
 # DATABASES = {
 #        'default': dj_database_url.config(
@@ -97,9 +101,9 @@ DATABASES = {
 #        )
 #    }
 
-# DATABASES = {
-#           'default': dj_database_url.config(default=os.getenv("DATABASE_URL"))
-#       }
+DATABASES = {
+          'default': dj_database_url.config(default=os.getenv("DATABASE_URL"))
+      }
 
 # Password validation
 # https://docs.djangoproject.com/en/5.0/ref/settings/#auth-password-validators
